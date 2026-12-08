@@ -4734,11 +4734,13 @@ public class ClientService extends Service implements SdtLogic.ICallBack,
         SdtLogic.setCallBack(this);
 
         //使用websocket，只有2026.9.11之后的服务才可以支持
+        // 本部署为「全WSS单入口模式」：原生客户端长短连接都走 HTTPS/WSS（对外只有 443），必须打开。
         // 配置使用 websocket 和 相关证书，证书要求固定放置在 client/src/main/assets/certs 目录
-//        String[] certs = copyCerts(SelfSignedCertUtils.CERT_DIR_NAME);
-//        ProtoLogic.setUseWebsocket(true);
-//        // 第一个参数是是否跳过证书验证，第二个参数是证书文件列表
-//        ProtoLogic.useTls(false, certs);
+        // （本部署使用公网 CA 通配符证书 *.capinfo.com.cn，走系统信任链，无需内置自签名证书）
+        String[] certs = copyCerts(SelfSignedCertUtils.CERT_DIR_NAME);
+        ProtoLogic.setUseWebsocket(true);
+        // 第一个参数是是否跳过证书验证，第二个参数是证书文件列表
+        ProtoLogic.useTls(false, certs);
         
         //ProtoLogic.setClrMsgWhenJoinGrp(false);
 

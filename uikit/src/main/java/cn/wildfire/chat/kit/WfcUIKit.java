@@ -214,6 +214,8 @@ public class WfcUIKit implements AVEngineKit.AVEngineCallback, OnReceiveMessageL
             ChatManager.Instance().registerMessageContent(ConferenceChangeModeContent.class);
             ChatManager.Instance().registerMessageContent(ConferenceCommandContent.class);
             ChatManagerHolder.gAVEngine = AVEngineKit.Instance();
+            //本部署采用「音视频单端口化」：janus 在内网，客户端必须经 TURN(3478) 中继，不再直连 janus 的 UDP 端口
+            AVEngineKit.FORCE_RELAY = true;
             if (Config.ICE_SERVERS != null) {
                 for (String[] server : Config.ICE_SERVERS) {
                     ChatManagerHolder.gAVEngine.addIceServer(server[0], server[1], server[2]);
