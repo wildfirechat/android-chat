@@ -392,4 +392,6 @@ interface IRemoteClient {
     oneway void deleteAllCache(in int cacheType);
     String getCache(in int cacheType, in String key);
     String[] getAllCache(in int cacheType);
+
+    oneway void setVoipDeviceToken(in String token);
 }

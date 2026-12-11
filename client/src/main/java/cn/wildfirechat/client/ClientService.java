@@ -179,9 +179,12 @@ public class ClientService extends Service implements SdtLogic.ICallBack,
         ProtoLogic.ISortAddressCallback {
     private Map<Integer, Class<? extends MessageContent>> contentMapper = new HashMap<>();
 
+    private static final int PUSH_TYPE_VOIP = 100;
+
     private int mConnectionStatus;
     private String mBackupDeviceToken;
     private int mBackupPushType;
+    private String mBackupVoipDeviceToken;
 
     private Handler handler;
 
@@ -1805,6 +1808,20 @@ public class ClientService extends Service implements SdtLogic.ICallBack,
 
             ProtoLogic.setDeviceToken(getApplicationContext().getPackageName(), token, pushType);
             mBackupDeviceToken = null;
+        }
+
+        @Override
+        public void setVoipDeviceToken(String token) throws RemoteException {
+            if (TextUtils.isEmpty(token)) {
+                return;
+            }
+            mBackupVoipDeviceToken = token;
+            if (mConnectionStatus != ConnectionStatusConnected) {
+                return;
+            }
+
+            ProtoLogic.setDeviceToken(getApplicationContext().getPackageName(), token, PUSH_TYPE_VOIP);
+            mBackupVoipDeviceToken = null;
         }
 
         private FriendRequest convertProtoFriendRequest(ProtoFriendRequest protoRequest) {
@@ -4893,6 +4910,14 @@ public class ClientService extends Service implements SdtLogic.ICallBack,
             try {
                 ProtoLogic.setDeviceToken(getApplicationContext().getPackageName(), mBackupDeviceToken, mBackupPushType);
                 mBackupDeviceToken = null;
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        if (mConnectionStatus == ConnectionStatusConnected && !TextUtils.isEmpty(mBackupVoipDeviceToken)) {
+            try {
+                ProtoLogic.setDeviceToken(getApplicationContext().getPackageName(), mBackupVoipDeviceToken, PUSH_TYPE_VOIP);
+                mBackupVoipDeviceToken = null;
             } catch (Exception e) {
                 e.printStackTrace();
             }

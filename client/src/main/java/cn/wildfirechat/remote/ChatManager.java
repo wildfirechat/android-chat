@@ -240,6 +240,7 @@ public class ChatManager {
     private Handler internalWorkHandler;
     private Handler workHandler;
     private String deviceToken;
+    private String voipDeviceToken;
     private String clientId;
     private int pushType;
     private final Map<Integer, Class<? extends MessageContent>> messageContentMap = new ConcurrentHashMap<>();
@@ -9953,6 +9954,25 @@ public class ChatManager {
     }
 
     /**
+     * 设置 VoIP 推送设备 token（服务端按全平台通用 VoIP pushType=100 写入 _voip_token，不覆盖普通 deviceToken）。
+     *
+     * @param token VoIP 推送 token（如小米 VoIP Service Kit 使用的 RegId）
+     */
+    public void setVoipDeviceToken(String token) {
+        Log.d(TAG, "setVoipDeviceToken " + token);
+        voipDeviceToken = token;
+        if (!checkRemoteService()) {
+            return;
+        }
+
+        try {
+            mClient.setVoipDeviceToken(token);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
      * 判断是否是是全局消息免打扰
      *
      * @return
@@ -11140,6 +11160,9 @@ public class ChatManager {
 
                     if (!TextUtils.isEmpty(deviceToken)) {
                         mClient.setDeviceToken(deviceToken, pushType);
+                    }
+                    if (!TextUtils.isEmpty(voipDeviceToken)) {
+                        mClient.setVoipDeviceToken(voipDeviceToken);
                     }
 
                     mClient.setForeground(1);
