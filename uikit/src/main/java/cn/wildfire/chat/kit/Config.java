@@ -71,6 +71,7 @@ public class Config {
         // 本环境（AIPLUS POC）为单端口化方案：janus 在内网，客户端经 TURN 中继接入
         /*{"turn server uri", "userName", "password"}*/
         {"turn:im-bete-poc.lgdg.cc:3478", "turnuser", "WfPoc#2026Turn"},
+        {"turn:im-bete-poc.lgdg.cc:3479", "turnuser", "WfPoc#2026Turn"},   // 第二台 TURN（LB 入口 3479 → .134）
     };
 
     // 文件传输助手用户ID，服务器有个默认文件助手的机器人，如果修改它的ID，需要客户端和服务器数据库同步修改
