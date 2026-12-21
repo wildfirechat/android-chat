@@ -486,6 +486,11 @@ public class ClientService extends Service implements SdtLogic.ICallBack,
         }
 
         @Override
+        public void setHttpQueryString(String query) throws RemoteException {
+            ProtoLogic.setHttpQueryString(query);
+        }
+
+        @Override
         public void setLiteMode(boolean isLiteMode) throws RemoteException {
             ProtoLogic.setLiteMode(isLiteMode);
         }

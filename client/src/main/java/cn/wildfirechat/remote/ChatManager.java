@@ -254,6 +254,7 @@ public class ChatManager {
     private final Map<String, String> protoHttpHeaderMap = new ConcurrentHashMap<>();
     private String protoHttpPrefixPath = null;
     private String protoHttpUploadPrefixPath = null;
+    private String protoHttpQueryString = null;
 
     private boolean useSM4 = false;
     private boolean isPad = false;
@@ -2822,6 +2823,25 @@ public class ChatManager {
 
         try {
             mClient.setHttpUploadPrefixPath(prefixPath);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * 设置协议栈短连接HTTP请求及非预签名上传请求追加的query参数（如 "sige=xxx&sige2=yyyy"）
+     *
+     * @param query query参数字符串，传空清除
+     */
+    public void setHttpQueryString(String query) {
+        protoHttpQueryString = query;
+
+        if (!checkRemoteService()) {
+            return;
+        }
+
+        try {
+            mClient.setHttpQueryString(query);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -11231,6 +11251,9 @@ public class ChatManager {
                     }
                     if (!TextUtils.isEmpty(protoHttpUploadPrefixPath)) {
                         mClient.setHttpUploadPrefixPath(protoHttpUploadPrefixPath);
+                    }
+                    if (!TextUtils.isEmpty(protoHttpQueryString)) {
+                        mClient.setHttpQueryString(protoHttpQueryString);
                     }
                     if (!TextUtils.isEmpty(userId) && !TextUtils.isEmpty(token)) {
                         mClient.connect(userId, token);

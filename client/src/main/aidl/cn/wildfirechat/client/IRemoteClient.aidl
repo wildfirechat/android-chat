@@ -88,6 +88,7 @@ interface IRemoteClient {
     oneway void addHttpHeader(in String header, in String value);
     oneway void setHttpPrefixPath(in String prefixPath);
     oneway void setHttpUploadPrefixPath(in String prefixPath);
+    oneway void setHttpQueryString(in String query);
     oneway void setLiteMode(in boolean isLiteMode);
     oneway void setLowBPSMode(in boolean isLowBPSMode);
     int getConnectionStatus();
